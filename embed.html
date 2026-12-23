@@ -15,6 +15,14 @@
     const v = document.getElementById('lens');
     v.addEventListener('ended', () => { v.currentTime = 0; v.play(); });
     v.play().catch(() => {});
+
+    // Optional URL settings, e.g. embed.html?bg=00205b  (page background, hex without #)
+    const q = new URLSearchParams(location.search);
+    const bg = q.get('bg');
+    if (bg && /^[0-9a-fA-F]{3,8}$/.test(bg)) {
+      document.documentElement.style.background = '#' + bg;
+      document.body.style.background = '#' + bg;
+    }
   </script>
 </body>
 </html>

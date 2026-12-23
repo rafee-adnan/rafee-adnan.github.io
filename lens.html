@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RM J001938.7+033557.3 | Lens model</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; background: #0c0d13; color: #d9dbe3;
+           font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+           display: flex; flex-direction: column; align-items: center; }
+    main { width: min(94vw, 1080px); padding: 2vmin 0 4vmin; text-align: center; }
+    h1 { font-size: clamp(1.1rem, 2.6vw, 1.6rem); font-weight: 600; margin: 1.2rem 0 0.2rem; }
+    .sub { color: #9aa0b4; margin: 0 0 1rem; font-size: 0.95rem; }
+    video { width: min(94vw, 88vh, 1080px); aspect-ratio: 1 / 1; background: #000;
+            border-radius: 6px; cursor: pointer; }
+    p.note { max-width: 62ch; margin: 1rem auto 0; line-height: 1.55; font-size: 0.95rem; }
+    a { color: #8fb8ff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>RM J001938.7+033557.3</h1>
+    <p class="sub">Strong-lens model: z<sub>l</sub> = 0.266, z<sub>s</sub> = 1.4561</p>
+
+    <video id="lens" src="rmj0019.mp4" autoplay loop muted playsinline preload="auto"
+           aria-label="Looped animation of the lens model: observed image, model flux, convergence and critical curve"></video>
+
+    <p class="note">The loop cycles through the observed image, the model light with the
+      convergence (log<sub>10</sub> &kappa;) contours, the model light alone, the convergence alone,
+      and back. Dashed contours show the convergence, the pale curve is the critical curve,
+      and the bar marks 5&Prime;. Click the video to pause or resume.</p>
+    <p class="note"><a href="index.html">&larr; Back to home</a></p>
+  </main>
+
+  <script>
+    const v = document.getElementById('lens');
+    v.addEventListener('ended', () => { v.currentTime = 0; v.play(); });   // loop fallback
+    v.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+    v.play().catch(() => {});                                              // autoplay may be blocked
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RM J001938.7+033557.3</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #0c0d13; overflow: hidden; }
+    video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <video id="lens" src="rmj0019.mp4" autoplay loop muted playsinline preload="auto"></video>
+  <script>
+    const v = document.getElementById('lens');
+    v.addEventListener('ended', () => { v.currentTime = 0; v.play(); });
+    v.play().catch(() => {});
+  </script>
+</body>
+</html>
